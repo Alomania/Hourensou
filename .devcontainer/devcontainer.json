@@ -1,0 +1,36 @@
+{
+  "name": "Hourensou Dev",
+  "dockerComposeFile": ["compose.yml"],
+  "service": "app",
+  "workspaceFolder": "/workspace",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.testing.pytestEnabled": true,
+        "python.testing.unittestEnabled": false
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ]
+    }
+  },
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "django"
+    }
+  },
+  "remoteEnv": {
+    "DJANGO_SETTINGS_MODULE": "Hourensou.settings",
+    "PYTHONUNBUFFERED": "1"
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y default-libmysqlclient-dev && pip install -r requirements.txt"
+}
